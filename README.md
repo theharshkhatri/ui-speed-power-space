@@ -34,7 +34,7 @@ Rapid code generation accelerates output, but without explicit architectural con
 Clone this repository once, then install the skill into **any** project with the built-in zero-dependency installer:
 
 ```bash
-git clone https://github.com/<your-username>/ui-speed-power-space.git
+git clone https://github.com/theharshkhatri/ui-speed-power-space.git
 cd ui-speed-power-space
 
 # Install into a project's .agents/skills/ (Antigravity / universal)
@@ -149,7 +149,7 @@ git init
 git add .
 git commit -m "feat: initial release of ui-speed-power-space skill & open-source toolkit"
 git branch -M main
-git remote add origin https://github.com/<your-username>/ui-speed-power-space.git
+git remote add origin https://github.com/theharshkhatri/ui-speed-power-space.git
 git push -u origin main
 ```
 
