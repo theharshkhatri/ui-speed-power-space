@@ -1,0 +1,38 @@
+{
+    "name": "ui-speed-power-space",
+    "version": "1.2.0",
+    "description": "Open-source portable UI/UX engineering skill & evidence-gated execution pipeline built on Speed, Power, Space — with extensible UI/WebGL/WebGPU library, architecture, and OKLCH theme registries.",
+    "license": "MIT",
+    "type": "module",
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "bin": {
+        "ui-sps-audit": "./scripts/audit-ui-budget.mjs",
+        "ui-sps-recommend": "./scripts/recommend-stack.mjs",
+        "ui-sps-install": "./scripts/install-skill.mjs"
+    },
+    "scripts": {
+        "validate": "node ./scripts/validate-registries.mjs",
+        "audit": "node ./scripts/audit-ui-budget.mjs",
+        "recommend": "node ./scripts/recommend-stack.mjs",
+        "install:skill": "node ./scripts/install-skill.mjs",
+        "list:libraries": "node ./scripts/recommend-stack.mjs --list-libraries",
+        "list:themes": "node ./scripts/recommend-stack.mjs --list-themes",
+        "list:architectures": "node ./scripts/recommend-stack.mjs --list-architectures"
+    },
+    "keywords": [
+        "ai-skills",
+        "agent-skills",
+        "ui-ux",
+        "design-system",
+        "performance",
+        "webgl",
+        "webgpu",
+        "shaders",
+        "oklch",
+        "shadcn",
+        "wcag",
+        "core-web-vitals"
+    ]
+}

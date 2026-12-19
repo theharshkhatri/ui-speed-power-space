@@ -1,0 +1,17 @@
+{
+    "id": "my-custom-library",
+    "name": "My Custom Library",
+    "url": "https://example.com",
+    "category": "copy-paste-ui",
+    "frameworks": ["react"],
+    "styling": ["tailwind"],
+    "gpuEngine": "none",
+    "weightRisk": "low",
+    "a11yLevel": "verify-per-component",
+    "installStyle": "copy-paste-cli",
+    "license": "MIT",
+    "bestFor": ["Describe the exact UI scenarios where this library shines"],
+    "avoidFor": ["Describe where NOT to use it"],
+    "perfNotes": "Note bundle weight, lazy-loading needs, and animation/GPU caveats.",
+    "custom": true
+}

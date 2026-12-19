@@ -1,0 +1,43 @@
+name: Validate Skill & Registries
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate JSON registries, OKLCH WCAG contrast, and internal links
+        run: npm run validate
+
+      - name: Smoke-test stack recommender CLI
+        run: |
+          node ./scripts/recommend-stack.mjs --type saas --theme clinical-teal
+          node ./scripts/recommend-stack.mjs --type 3d --arch webgl-webgpu-studio --theme arctic-cyan
+          node ./scripts/recommend-stack.mjs --list-libraries
+          node ./scripts/recommend-stack.mjs --list-themes
+          node ./scripts/recommend-stack.mjs --list-architectures
+
+      - name: Syntax-check all CLI scripts
+        run: |
+          node --check ./scripts/audit-ui-budget.mjs
+          node --check ./scripts/validate-registries.mjs
+          node --check ./scripts/recommend-stack.mjs
+          node --check ./scripts/install-skill.mjs

@@ -1,0 +1,147 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "description": "Project-context-driven scalable architecture & folder blueprints for ui-speed-power-space.",
+    "architectures": [
+        {
+            "id": "monolith-inertia",
+            "name": "Full-Stack Monolith (Laravel + Inertia / Rails / Django + Vite)",
+            "bestFor": ["erp", "saas", "dashboard"],
+            "rendering": "Server-routed SSR/SPA hybrid",
+            "stateStrategy": "Server props, deferred props, optimistic form/http helpers; no redundant global store",
+            "topFolders": [
+                "resources/css/app.css",
+                "resources/js/app.tsx",
+                "resources/js/types/",
+                "resources/js/config/",
+                "resources/js/lib/",
+                "resources/js/hooks/",
+                "resources/js/layouts/",
+                "resources/js/components/ui/",
+                "resources/js/components/shared/",
+                "resources/js/features/<domain>/",
+                "resources/js/pages/<domain>/"
+            ],
+            "boundaries": [
+                "pages -> features -> components/shared -> components/ui -> lib/types",
+                "Never import Axios when framework provides native XHR/fetch",
+                "Mirror backend vertical slices (app/Modules/<Domain>/) 1:1"
+            ],
+            "reference": "references/10-scalable-architecture-and-folders.md#a-monolith-inertia--full-stack-monolith-eg-laravel--inertia-v3--react"
+        },
+        {
+            "id": "nextjs-rsc",
+            "name": "Next.js App Router (Server Components + Thin Client Islands)",
+            "bestFor": ["saas", "ecommerce", "dashboard", "landing"],
+            "rendering": "React Server Components + Streaming Suspense",
+            "stateStrategy": "RSC data fetching + Server Actions; push 'use client' strictly to leaf widgets",
+            "topFolders": [
+                "src/app/(marketing|auth|app)/",
+                "src/features/<domain>/server/",
+                "src/features/<domain>/components/",
+                "src/components/ui/",
+                "src/components/shared/",
+                "src/lib/server/",
+                "src/lib/shared/",
+                "src/styles/tokens.css",
+                "src/types/"
+            ],
+            "boundaries": [
+                "Mark all files in lib/server and features/*/server with `import 'server-only'`",
+                "Never mark layout or page root 'use client' just to handle one button"
+            ],
+            "reference": "references/10-scalable-architecture-and-folders.md#b-nextjs-rsc--nextjs-app-router-server-components--thin-client-islands"
+        },
+        {
+            "id": "spa-vite",
+            "name": "Standalone CSR SPA (React / Vue / Svelte + Vite)",
+            "bestFor": ["saas", "dashboard", "ecommerce"],
+            "rendering": "Lazy route chunks",
+            "stateStrategy": "Single typed HTTP client + Query/SWR server cache + tiny ephemeral UI store",
+            "topFolders": [
+                "src/main.tsx",
+                "src/router/",
+                "src/api/",
+                "src/stores/",
+                "src/features/<domain>/",
+                "src/components/ui/",
+                "src/components/shared/",
+                "src/lib/",
+                "src/styles/tokens.css",
+                "src/types/"
+            ],
+            "boundaries": [
+                "Never duplicate server cache into global stores",
+                "Route-to-route imports forbidden; lift shared code after Rule of Three"
+            ],
+            "reference": "references/10-scalable-architecture-and-folders.md#c-spa-vite--standalone-csr-spa-react--vue--svelte--vite"
+        },
+        {
+            "id": "webgl-webgpu-studio",
+            "name": "Creative 3D / WebGL2 / WebGPU / Shader Studio",
+            "bestFor": ["3d", "shader"],
+            "rendering": "Fast DOM shell + lazy pure-TS GPU engine",
+            "stateStrategy": "Framework UI mutates engine refs/uniforms; zero setState inside requestAnimationFrame",
+            "topFolders": [
+                "src/engine/ (renderer, lifecycle, disposer, math-pool, quality-ladder)",
+                "src/shaders/wgsl/",
+                "src/shaders/glsl/",
+                "src/scenes/<scene-name>/",
+                "src/assets/models/ (.glb Meshopt/Draco)",
+                "src/assets/textures/ (.ktx2 / Basis)",
+                "src/assets/decoders/ (self-hosted WASM)",
+                "src/components/ui/",
+                "src/components/canvas/",
+                "src/pages/"
+            ],
+            "boundaries": [
+                "ZERO React/Vue/Svelte imports inside src/engine/ or src/scenes/",
+                "Every canvas wraps ErrorBoundary + reduced-motion fallback + full .dispose()/.destroy()"
+            ],
+            "reference": "references/10-scalable-architecture-and-folders.md#d-webgl-webgpu-studio--creative-3d--webgl2--webgpu--shader-apps"
+        },
+        {
+            "id": "astro-editorial",
+            "name": "Editorial / Docs / Marketing Site (Astro / Static)",
+            "bestFor": ["docs", "landing"],
+            "rendering": "Static HTML / zero-JS default with selective islands",
+            "stateStrategy": "Schema-validated content collections + client:visible / client:idle islands",
+            "topFolders": [
+                "src/content/",
+                "src/content.config.ts",
+                "src/layouts/",
+                "src/sections/",
+                "src/components/",
+                "src/islands/",
+                "src/styles/tokens.css",
+                "src/pages/"
+            ],
+            "boundaries": [
+                "Zero client JS by default; max 1 client:load island above the fold"
+            ],
+            "reference": "references/10-scalable-architecture-and-folders.md#e-astro-editorial--content--docs--marketing-site-near-zero-js"
+        },
+        {
+            "id": "monorepo-multiapp",
+            "name": "Enterprise Multi-App Monorepo (pnpm + Turborepo)",
+            "bestFor": ["enterprise", "platform"],
+            "rendering": "Per-app (web, admin, docs, desktop)",
+            "stateStrategy": "Per-app; shared tokens, subpath-exported UI primitives, DTO contracts",
+            "topFolders": [
+                "apps/web/",
+                "apps/admin/",
+                "apps/docs/",
+                "packages/tokens/",
+                "packages/ui/ (subpath exports, NO root barrel!)",
+                "packages/utils/",
+                "packages/contracts/",
+                "packages/config/"
+            ],
+            "boundaries": [
+                "Adopt ONLY when 2+ apps share code",
+                "Use granular package.json exports (@scope/ui/button), never a monolith barrel"
+            ],
+            "reference": "references/10-scalable-architecture-and-folders.md#f-monorepo-multiapp--enterprise-multi-app-workspace-pnpm--turborepo"
+        }
+    ]
+}
